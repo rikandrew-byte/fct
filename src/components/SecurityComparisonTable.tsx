@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import Link from "next/link";
 import { X, CheckCircle2, ArrowRight } from "lucide-react";
 
 interface ComparisonRow {
@@ -23,46 +23,33 @@ export default function SecurityComparisonTable({
   rows,
 }: SecurityComparisonTableProps) {
   return (
-    <section className="bg-slate-50 py-14 sm:py-20 px-4 sm:px-6 border-y border-slate-200">
+    <section className="bg-slate-50 py-16 sm:py-20 px-6 border-y border-slate-200">
       <div className="max-w-6xl mx-auto">
         {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="mb-12 space-y-3"
-        >
-          <h2 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tighter leading-tight">
+        <div className="mb-10 space-y-2.5 max-w-2xl">
+          <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight leading-tight">
             {title}
           </h2>
-          <p className="text-slate-500 text-sm md:text-base max-w-2xl leading-relaxed">
+          <p className="text-slate-600 text-sm md:text-base leading-relaxed">
             {subtitle}
           </p>
-        </motion.div>
+        </div>
 
         {/* Comparison Table */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="overflow-x-auto border border-slate-200 rounded-lg shadow-sm -mx-1"
-        >
-          <table className="w-full">
-            {/* Header */}
+        <div className="overflow-x-auto border border-slate-200 rounded-lg bg-white">
+          <table className="w-full text-left border-collapse">
             <thead>
               <tr className="bg-slate-900 text-white">
-                <th className="px-4 sm:px-6 py-4 text-left text-xs font-bold uppercase tracking-widest whitespace-nowrap text-slate-300 w-[28%]">
+                <th className="px-5 py-3.5 text-xs font-semibold uppercase tracking-wider text-slate-300 w-[28%]">
                   Chỉ số an toàn
                 </th>
-                <th className="px-4 sm:px-6 py-4 text-left text-xs font-bold uppercase tracking-widest whitespace-nowrap w-[36%]">
+                <th className="px-5 py-3.5 text-xs font-semibold uppercase tracking-wider w-[36%]">
                   <div className="flex items-center gap-2">
-                    <X className="w-3.5 h-3.5 text-red-400 shrink-0" />
+                    <X className="w-3.5 h-3.5 text-rose-400 shrink-0" />
                     Trước (Rủi ro)
                   </div>
                 </th>
-                <th className="px-4 sm:px-6 py-4 text-left text-xs font-bold uppercase tracking-widest whitespace-nowrap w-[36%]">
+                <th className="px-5 py-3.5 text-xs font-semibold uppercase tracking-wider w-[36%]">
                   <div className="flex items-center gap-2">
                     <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
                     Sau (FCT)
@@ -71,30 +58,21 @@ export default function SecurityComparisonTable({
               </tr>
             </thead>
 
-            {/* Body */}
-            <tbody className="divide-y divide-slate-200 bg-white">
+            <tbody className="divide-y divide-slate-200">
               {rows.map((row, idx) => (
-                <tr
-                  key={idx}
-                  className="hover:bg-slate-50 transition-colors"
-                >
-                  {/* Metric */}
-                  <td className="px-4 sm:px-6 py-4 text-xs sm:text-sm font-semibold text-slate-800 bg-slate-50 border-r border-slate-200">
+                <tr key={idx} className="hover:bg-slate-50/80 transition-colors">
+                  <td className="px-5 py-4 text-sm font-semibold text-slate-800 bg-slate-50/60 border-r border-slate-200">
                     {row.metric}
                   </td>
-
-                  {/* Before */}
-                  <td className="px-4 sm:px-6 py-4 text-xs sm:text-sm text-slate-600 border-r border-slate-200">
-                    <div className="flex items-start gap-2.5">
-                      <X className="w-3.5 h-3.5 text-red-500 mt-0.5 shrink-0" />
+                  <td className="px-5 py-4 text-sm text-slate-600 border-r border-slate-200">
+                    <div className="flex items-start gap-2">
+                      <X className="w-4 h-4 text-rose-500 mt-0.5 shrink-0" />
                       <span>{row.before}</span>
                     </div>
                   </td>
-
-                  {/* After */}
-                  <td className="px-4 sm:px-6 py-4 text-xs sm:text-sm text-emerald-800 bg-emerald-50/40">
-                    <div className="flex items-start gap-2.5">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 mt-0.5 shrink-0" />
+                  <td className="px-5 py-4 text-sm text-slate-800 bg-emerald-50/30">
+                    <div className="flex items-start gap-2">
+                      <CheckCircle2 className="w-4 h-4 text-emerald-600 mt-0.5 shrink-0" />
                       <span>{row.after}</span>
                     </div>
                   </td>
@@ -102,27 +80,23 @@ export default function SecurityComparisonTable({
               ))}
             </tbody>
           </table>
-        </motion.div>
+        </div>
 
         {/* CTA */}
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-          className="mt-10 flex flex-col sm:flex-row items-start sm:items-center gap-4"
-        >
-          <p className="text-slate-500 text-sm">
-            Bạn đang ở trạng thái nào? Hãy nâng cấp ngay.
+        <div className="mt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <p className="text-slate-600 text-sm">
+            {lang === "en"
+              ? "Need an architectural assessment for your current stack?"
+              : "Cần đánh giá hiện trạng và phương án nâng cấp bảo mật cho hệ thống?"}
           </p>
-          <a
+          <Link
             href={`/${lang}/contact`}
-            className="inline-flex items-center gap-2 bg-cyan-700 hover:bg-cyan-800 text-white px-6 py-2.5 rounded-sm font-semibold text-sm tracking-wide transition-colors duration-200 shrink-0"
+            className="inline-flex items-center gap-2 bg-cyan-700 hover:bg-cyan-800 text-white px-5 py-2.5 rounded-md font-semibold text-sm transition-colors shrink-0"
           >
-            Yêu cầu Tư vấn Giải pháp
+            {lang === "en" ? "Request Assessment" : "Đăng ký tư vấn kỹ thuật"}
             <ArrowRight className="w-4 h-4" />
-          </a>
-        </motion.div>
+          </Link>
+        </div>
       </div>
     </section>
   );

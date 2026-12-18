@@ -1,6 +1,6 @@
 "use client";
 
-import { MessageCircle, X, BriefcaseBusiness, Mail, Phone, MapPin, Video, Users } from "lucide-react";
+import { Mail, Phone, MapPin } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useState } from "react";
@@ -19,9 +19,9 @@ export default function Footer({ lang, dict }: FooterProps) {
 
   useEffect(() => {
     setMounted(true);
-    
+
     // Khôi phục con số gần nhất từ lần tải trước (giúp UI không bị giật từ 2103)
-    const cachedTotal = localStorage.getItem('fct_last_total');
+    const cachedTotal = localStorage.getItem("fct_last_total");
     if (cachedTotal) {
       setVisitorCount(parseInt(cachedTotal, 10));
     }
@@ -29,13 +29,12 @@ export default function Footer({ lang, dict }: FooterProps) {
     // Gọi API để ghi nhận 1 lượt xem trang thật vào Database
     const recordVisit = async () => {
       try {
-        const res = await fetch('/api/visits', { method: 'POST' });
+        const res = await fetch("/api/visits", { method: "POST" });
         const data = await res.json();
         if (data.total) {
           const realTotal = 2100 + data.total;
-          setVisitorCount(realTotal); 
-          // Lưu lại để lần sau load trang không bị giật số
-          localStorage.setItem('fct_last_total', realTotal.toString());
+          setVisitorCount(realTotal);
+          localStorage.setItem("fct_last_total", realTotal.toString());
         }
       } catch (error) {
         console.error("Lỗi đếm lượt truy cập", error);
@@ -43,37 +42,38 @@ export default function Footer({ lang, dict }: FooterProps) {
     };
 
     recordVisit();
-
-    // Giả lập số người đang trực tuyến (Online)
     setOnlineCount(Math.floor(Math.random() * (15 - 5 + 1)) + 5);
   }, []);
 
   return (
-    <footer className="bg-gray-900 pt-4 md:pt-6 pb-4 border-t border-gray-800 text-gray-300">
+    <footer className="bg-slate-950 pt-14 pb-8 border-t border-slate-800 text-slate-300">
       <div className="max-w-6xl mx-auto px-6">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-16 mb-10">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12 mb-12">
           {/* Cột 1: Brand */}
-          <div className="space-y-8 md:col-span-4">
+          <div className="space-y-4 md:col-span-4">
             <Link href={`/${lang}`} className="flex items-center gap-3">
-              <Image 
-                src="/logo.png" 
-                alt="FCT Vinh Thinh Logo - Enterprise Security Solutions" 
-                width={56} 
-                height={56} 
-                className="brightness-110 drop-shadow-[0_0_15px_rgba(6,182,212,0.3)] shrink-0"
+              <Image
+                src="/logo.png"
+                alt="FCT Vinh Thinh Logo - Enterprise Security Solutions"
+                width={44}
+                height={44}
+                className="shrink-0"
               />
-              <span className="font-bold text-xl sm:text-2xl text-gray-100 tracking-tight leading-tight">FCT Vinh Thinh .,JSC</span>
+              <span className="font-bold text-lg text-white tracking-tight">
+                FCT Vinh Thinh .,JSC
+              </span>
             </Link>
-            <p className="text-sm font-light leading-relaxed max-w-sm">
+            <p className="text-sm text-slate-400 leading-relaxed max-w-sm">
               {d.brandDescription}
             </p>
-
           </div>
 
           {/* Cột 2: Tin tức và bài viết */}
           <div className="md:col-span-3">
-            <h4 className="text-gray-100 font-bold mb-6 uppercase text-xs tracking-[0.2em]">{d.columns.news}</h4>
-            <ul className="space-y-4 text-sm font-light">
+            <h4 className="text-white font-semibold mb-4 text-xs uppercase tracking-wider">
+              {d.columns.news}
+            </h4>
+            <ul className="space-y-2.5 text-sm text-slate-400">
               <li><Link href={`/${lang}/blog`} className="hover:text-cyan-400 transition-colors">{d.newsArticles.softProtection}</Link></li>
               <li><Link href={`/${lang}/blog`} className="hover:text-cyan-400 transition-colors">{d.newsArticles.mobileSecurity}</Link></li>
               <li><Link href={`/${lang}/blog`} className="hover:text-cyan-400 transition-colors">{d.newsArticles.authSecurity}</Link></li>
@@ -83,74 +83,70 @@ export default function Footer({ lang, dict }: FooterProps) {
 
           {/* Cột 3: Liên kết nhanh */}
           <div className="md:col-span-2">
-            <h4 className="text-gray-100 font-bold mb-6 uppercase text-xs tracking-[0.2em]">{d.columns.company}</h4>
-            <ul className="space-y-6 font-light">
-              <li><Link href={`/${lang}/projects`} className="hover:text-cyan-400 transition-colors uppercase text-[12px] tracking-normal">{dict.navbar.projects}</Link></li>
-              <li><Link href={`/${lang}/blog`} className="hover:text-cyan-400 transition-colors uppercase text-[12px] tracking-normal">{dict.navbar.news}</Link></li>
+            <h4 className="text-white font-semibold mb-4 text-xs uppercase tracking-wider">
+              {d.columns.company}
+            </h4>
+            <ul className="space-y-2.5 text-sm text-slate-400">
+              <li><Link href={`/${lang}/about`} className="hover:text-cyan-400 transition-colors">{dict.navbar.about}</Link></li>
+              <li><Link href={`/${lang}/products`} className="hover:text-cyan-400 transition-colors">{dict.navbar.products}</Link></li>
+              <li><Link href={`/${lang}/projects`} className="hover:text-cyan-400 transition-colors">{dict.navbar.projects}</Link></li>
+              <li><Link href={`/${lang}/blog`} className="hover:text-cyan-400 transition-colors">{dict.navbar.news}</Link></li>
             </ul>
           </div>
 
           {/* Cột 4: Liên hệ */}
           <div className="md:col-span-3">
-            <h4 className="text-gray-100 font-bold mb-6 uppercase text-xs tracking-[0.2em]">{d.columns.contact}</h4>
-            <ul className="space-y-5 text-sm font-light">
-              <li className="flex gap-4">
-                <div className="w-10 h-10 shrink-0 rounded-xl bg-cyan-600/20 flex items-center justify-center">
-                  <MapPin className="w-5 h-5 text-cyan-400" />
-                </div>
+            <h4 className="text-white font-semibold mb-4 text-xs uppercase tracking-wider">
+              {d.columns.contact}
+            </h4>
+            <ul className="space-y-3.5 text-sm text-slate-400">
+              <li className="flex gap-3 items-start">
+                <MapPin className="w-4 h-4 text-cyan-500 shrink-0 mt-1" />
                 <div>
-                  <p className="text-gray-100 font-medium">{d.contactLines.headquarters}</p>
-                  <p className="text-sm">{d.hqAddress}</p>
+                  <p className="text-slate-200 font-medium">{d.contactLines.headquarters}</p>
+                  <p className="text-xs leading-relaxed mt-0.5">{d.hqAddress}</p>
                 </div>
               </li>
-              <li className="flex gap-4 items-center">
-                <div className="w-10 h-10 shrink-0 rounded-xl bg-cyan-600/20 flex items-center justify-center">
-                  <Phone className="w-5 h-5 text-cyan-400" />
-                </div>
+              <li className="flex gap-3 items-start">
+                <Phone className="w-4 h-4 text-cyan-500 shrink-0 mt-1" />
                 <div>
-                  <p className="text-gray-100 font-medium">{d.contactLines.hotline}</p>
-                  <p className="text-sm">0983 027 776</p>
+                  <p className="text-slate-200 font-medium">{d.contactLines.hotline}</p>
+                  <p className="text-xs mt-0.5">0983 027 776</p>
                 </div>
               </li>
-              <li className="flex gap-4 items-center">
-                <div className="w-10 h-10 shrink-0 rounded-xl bg-cyan-600/20 flex items-center justify-center">
-                  <Mail className="w-5 h-5 text-cyan-400" />
-                </div>
+              <li className="flex gap-3 items-start">
+                <Mail className="w-4 h-4 text-cyan-500 shrink-0 mt-1" />
                 <div>
-                  <p className="text-gray-100 font-medium">{d.contactLines.supportEmail}</p>
-                  <p className="text-sm">andrew@fct.vn</p>
+                  <p className="text-slate-200 font-medium">{d.contactLines.supportEmail}</p>
+                  <p className="text-xs mt-0.5">andrew@fct.vn</p>
                 </div>
               </li>
             </ul>
           </div>
         </div>
 
-        <div className="pt-5 border-t border-gray-800 flex flex-col md:flex-row justify-between items-center gap-4 sm:gap-6 text-gray-100">
-          <div className="flex flex-col md:flex-row items-center gap-6 md:gap-10">
-            <p className="text-[11px] font-medium uppercase tracking-widest text-center md:text-left">
-              {d.copyright}
-            </p>
-            
-            {/* Visitor Counter Badge */}
-            <div className="inline-flex items-center gap-3 bg-gray-800/50 border border-gray-700 rounded-full px-4 py-2 backdrop-blur-sm shadow-inner group hover:border-cyan-400/50 transition-all duration-500">
-              <div className="relative flex items-center shrink-0">
-                <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse shadow-[0_0_8px_rgba(34,197,94,0.6)]"></div>
-                <div className="absolute inset-0 w-2 h-2 bg-green-500 rounded-full animate-ping opacity-40"></div>
-              </div>
-              <div className="flex items-center gap-3 divide-x divide-gray-700 uppercase tracking-[0.1em] font-bold text-[10px] text-gray-300">
-                <span className="flex items-center gap-1.5 group-hover:text-cyan-400 transition-colors whitespace-nowrap">
-                  <span className="text-gray-100">{mounted ? onlineCount : '--'}</span> {d.visitorCounter.online}
-                </span>
-                <span className="pl-3 flex items-center gap-1.5 group-hover:text-cyan-400 transition-colors whitespace-nowrap">
-                   {d.visitorCounter.total}: <span className="text-gray-100">{mounted ? visitorCount.toLocaleString(lang === 'vi' ? 'vi-VN' : 'en-US') : '--'}</span>
-                </span>
-              </div>
+        <div className="pt-6 border-t border-slate-800/80 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-slate-400">
+          <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-8">
+            <p className="text-center md:text-left">{d.copyright}</p>
+            <div className="flex items-center gap-3 text-slate-400 border-l-0 sm:border-l sm:border-slate-800 sm:pl-6 tabular-nums">
+              <span className="inline-flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block" />
+                <strong className="text-slate-200 font-medium">{mounted ? onlineCount : "--"}</strong> {d.visitorCounter.online}
+              </span>
+              <span className="text-slate-700">|</span>
+              <span>
+                {d.visitorCounter.total}: <strong className="text-slate-200 font-medium">{mounted ? visitorCount.toLocaleString(lang === "vi" ? "vi-VN" : "en-US") : "--"}</strong>
+              </span>
             </div>
           </div>
 
-          <div className="flex gap-8 text-[11px] font-medium uppercase tracking-widest text-gray-400">
-            <Link href={`/${lang}/privacy`} className="hover:text-white transition-colors whitespace-nowrap">{d.legal.privacy}</Link>
-            <Link href={`/${lang}/terms`} className="hover:text-white transition-colors whitespace-nowrap">{d.legal.terms}</Link>
+          <div className="flex items-center gap-6">
+            <Link href={`/${lang}/privacy`} className="hover:text-white transition-colors">
+              {d.privacy}
+            </Link>
+            <Link href={`/${lang}/terms`} className="hover:text-white transition-colors">
+              {d.terms}
+            </Link>
           </div>
         </div>
       </div>

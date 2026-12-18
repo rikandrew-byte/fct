@@ -17,8 +17,6 @@ import {
   Users,
 } from "lucide-react";
 import { partners } from "@/data/partners";
-import TechGridBackground from "@/components/TechGridBackground";
-import { motion } from "framer-motion";
 
 interface Milestone {
   year: string;
@@ -56,49 +54,41 @@ export default function AboutPageClient({ lang, dict }: AboutPageClientProps) {
   return (
     <main className="min-h-screen selection:bg-cyan-600 selection:text-white overflow-x-hidden bg-white">
       {/* ── Hero ─────────────────────────────────────────────────────── */}
-      <section className="relative pt-24 sm:pt-32 pb-16 sm:pb-20 px-4 sm:px-6 min-h-[50vh] flex flex-col items-center justify-center overflow-hidden bg-slate-50">
-        <TechGridBackground />
-
-        <div className="max-w-6xl mx-auto relative z-10 w-full">
-          <div className="flex flex-col lg:flex-row gap-10 sm:gap-16 items-center justify-between">
+      <section className="border-b border-slate-200 bg-slate-50 py-14 sm:py-16 px-6">
+        <div className="max-w-6xl mx-auto">
+          <div className="flex flex-col lg:flex-row gap-10 sm:gap-14 items-center justify-between">
             {/* Text */}
-            <motion.div
-              initial={{ opacity: 0, x: -24 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6 }}
-              className="flex-1 space-y-6"
-            >
-              <span className="inline-flex items-center gap-2 border border-cyan-700 bg-cyan-700 text-white text-[10px] font-bold tracking-[0.25em] uppercase px-5 py-1.5 rounded-sm">
-                <span className="w-1.5 h-1.5 rounded-full bg-cyan-300 inline-block" />
+            <div className="flex-1 space-y-5">
+              <span className="inline-block text-xs font-semibold tracking-wider uppercase text-cyan-700">
                 {d.hero.badge}
               </span>
-              <h1 className="text-3xl sm:text-5xl md:text-6xl font-black text-slate-900 tracking-tighter leading-[1.08]">
-                {d.hero.title} <br />
+              <h1 className="text-3xl sm:text-5xl font-bold text-slate-900 tracking-tight leading-[1.15]">
+                {d.hero.title}{" "}
                 <span className="text-cyan-700">{d.hero.subtitle}</span>
               </h1>
-              <p className="text-slate-600 text-lg font-normal leading-relaxed max-w-xl">
+              <p className="text-slate-600 text-base sm:text-lg leading-relaxed max-w-xl">
                 {d.hero.description}
               </p>
-              <div className="flex flex-col sm:flex-row gap-3">
-                <a href={`/${lang}/products`} className="inline-flex items-center gap-2 bg-cyan-700 hover:bg-cyan-800 text-white font-semibold text-sm tracking-wide px-7 py-3 rounded-sm transition-colors duration-200">
+              <div className="flex flex-col sm:flex-row gap-3 pt-1">
+                <a href={`/${lang}/products`} className="inline-flex items-center justify-center gap-2 bg-cyan-700 hover:bg-cyan-800 text-white font-semibold text-sm px-6 py-3 rounded-md transition-colors">
                   {d.hero.ctaProducts}
                   <ArrowRight className="w-4 h-4" />
                 </a>
-                <a href={`/${lang}/contact`} className="inline-flex items-center gap-2 border border-slate-300 hover:border-cyan-700 hover:text-cyan-700 text-slate-700 font-semibold text-sm tracking-wide px-7 py-3 rounded-sm bg-white transition-colors duration-200">
+                <a href={`/${lang}/contact`} className="inline-flex items-center justify-center gap-2 border border-slate-300 hover:border-slate-400 text-slate-700 font-semibold text-sm px-6 py-3 rounded-md bg-white transition-colors">
                   {d.hero.ctaExperts}
                 </a>
               </div>
-            </motion.div>
+            </div>
 
             {/* Stats grid */}
-            <div className="grid grid-cols-2 gap-4 sm:gap-5 shrink-0 w-full lg:w-auto">
+            <div className="grid grid-cols-2 gap-4 shrink-0 w-full lg:w-auto">
               {d.stats.map((s: Stat) => (
                 <div
                   key={s.label}
-                  className="bg-white border border-slate-200 rounded-lg p-6 sm:p-8 text-center"
+                  className="bg-white border border-slate-200 rounded-lg p-6 text-center"
                 >
-                  <p className="text-3xl sm:text-4xl font-black text-slate-900 mb-1 tracking-tighter">{s.value}</p>
-                  <p className="text-[10px] text-slate-500 font-bold uppercase tracking-widest">{s.label}</p>
+                  <p className="text-3xl font-bold text-slate-900 mb-1 tabular-nums">{s.value}</p>
+                  <p className="text-xs text-slate-500 font-semibold uppercase tracking-wider">{s.label}</p>
                 </div>
               ))}
             </div>
@@ -107,23 +97,23 @@ export default function AboutPageClient({ lang, dict }: AboutPageClientProps) {
       </section>
 
       {/* ── Giới thiệu ──────────────────────────────────────────────── */}
-      <section className="bg-white section-padding px-6">
-        <div className="max-w-5xl mx-auto space-y-8">
-          <div className="flex items-center gap-3 mb-2">
-            <Building2 className="w-6 h-6 text-cyan-600" />
-            <span className="text-sm font-bold uppercase tracking-widest text-cyan-600">
+      <section className="bg-white py-16 px-6 border-b border-slate-200">
+        <div className="max-w-5xl mx-auto space-y-6">
+          <div className="flex items-center gap-2.5">
+            <Building2 className="w-5 h-5 text-cyan-700" />
+            <span className="text-xs font-semibold uppercase tracking-wider text-cyan-700">
               {d.intro.badge}
             </span>
           </div>
-          <h2 className="text-3xl md:text-4xl font-black text-gray-900 tracking-tight leading-tight max-w-3xl">
+          <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight leading-tight max-w-3xl">
             {d.intro.title}
           </h2>
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 text-gray-600 text-base leading-relaxed font-light">
-            <div className="space-y-5">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 text-slate-600 text-base leading-relaxed">
+            <div className="space-y-4">
               <p dangerouslySetInnerHTML={{ __html: d.intro.content1 }} />
               <p>{d.intro.content2}</p>
             </div>
-            <div className="space-y-5">
+            <div className="space-y-4">
               <p dangerouslySetInnerHTML={{ __html: d.intro.content3 }} />
               <p>{d.intro.content4}</p>
             </div>
@@ -132,16 +122,16 @@ export default function AboutPageClient({ lang, dict }: AboutPageClientProps) {
       </section>
 
       {/* ── Giá trị cốt lõi ─────────────────────────────────────────── */}
-      <section className="bg-slate-50 section-padding px-6">
+      <section className="bg-slate-50 py-16 px-6 border-b border-slate-200">
         <div className="max-w-5xl mx-auto">
-          <div className="text-center space-y-4 mb-16">
-            <span className="inline-block text-[11px] font-bold uppercase tracking-[0.3em] text-cyan-600 bg-cyan-50 px-4 py-2 rounded-full">
+          <div className="space-y-2 mb-10 max-w-2xl">
+            <span className="text-xs font-semibold uppercase tracking-wider text-cyan-700 block">
               {d.values.badge}
             </span>
-            <h2 className="text-3xl md:text-4xl font-black text-gray-900 tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
               {d.values.title}
             </h2>
-            <p className="text-gray-500 font-light text-lg max-w-2xl mx-auto">
+            <p className="text-slate-600 text-base">
               {d.values.description}
             </p>
           </div>
@@ -152,16 +142,16 @@ export default function AboutPageClient({ lang, dict }: AboutPageClientProps) {
               return (
                 <div
                   key={v.title}
-                  className="bg-white rounded-lg p-8 border border-slate-200 flex gap-6 hover:border-slate-400 transition-colors duration-200"
+                  className="bg-white rounded-lg p-6 border border-slate-200 flex gap-5"
                 >
                   <div
-                    className={`w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 ${valueColors[idx]}`}
+                    className={`w-11 h-11 rounded-md flex items-center justify-center shrink-0 ${valueColors[idx]}`}
                   >
-                    <Icon className="w-7 h-7" />
+                    <Icon className="w-5 h-5" />
                   </div>
-                  <div className="space-y-2">
-                    <h3 className="text-xl font-black text-gray-900">{v.title}</h3>
-                    <p className="text-gray-500 font-light text-sm leading-relaxed">{v.desc}</p>
+                  <div className="space-y-1.5">
+                    <h3 className="text-lg font-bold text-slate-900">{v.title}</h3>
+                    <p className="text-slate-600 text-sm leading-relaxed">{v.desc}</p>
                   </div>
                 </div>
               );
@@ -171,25 +161,25 @@ export default function AboutPageClient({ lang, dict }: AboutPageClientProps) {
       </section>
 
       {/* ── Lĩnh vực chuyên môn ──────────────────────────────────────── */}
-      <section className="bg-white section-padding px-6">
+      <section className="bg-white py-16 px-6 border-b border-slate-200">
         <div className="max-w-5xl mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-            <div className="space-y-6">
-              <span className="inline-block text-[11px] font-bold uppercase tracking-[0.3em] text-cyan-600 bg-cyan-50 px-4 py-2 rounded-full">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+            <div className="space-y-4">
+              <span className="text-xs font-semibold uppercase tracking-wider text-cyan-700 block">
                 {d.expertise.badge}
               </span>
-              <h2 className="text-3xl md:text-4xl font-black text-gray-900 tracking-tight leading-tight">
+              <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight leading-tight">
                 {d.expertise.title}
               </h2>
-              <p className="text-gray-500 font-light leading-relaxed">
+              <p className="text-slate-600 text-base leading-relaxed">
                 {d.expertise.description}
               </p>
             </div>
-            <ul className="space-y-4">
+            <ul className="space-y-3.5">
               {d.expertise.list.map((item: string, idx: number) => (
                 <li key={idx} className="flex items-start gap-3">
-                  <CheckCircle2 className="w-5 h-5 text-cyan-600 shrink-0 mt-0.5" />
-                  <span className="text-gray-700 font-light leading-relaxed">{item}</span>
+                  <CheckCircle2 className="w-5 h-5 text-cyan-700 shrink-0 mt-0.5" />
+                  <span className="text-slate-700 text-sm sm:text-base leading-relaxed">{item}</span>
                 </li>
               ))}
             </ul>
@@ -198,74 +188,47 @@ export default function AboutPageClient({ lang, dict }: AboutPageClientProps) {
       </section>
 
       {/* ── Timeline ────────────────────────────────────────────────── */}
-      <section className="bg-slate-50 section-padding px-6">
+      <section className="bg-slate-50 py-16 px-6 border-b border-slate-200">
         <div className="max-w-4xl mx-auto">
-          <div className="text-center space-y-4 mb-16">
-            <span className="inline-block text-[11px] font-bold uppercase tracking-[0.3em] text-cyan-600 bg-cyan-50 px-4 py-2 rounded-full">
+          <div className="space-y-2 mb-12">
+            <span className="text-xs font-semibold uppercase tracking-wider text-cyan-700 block">
               {d.journey.badge}
             </span>
-            <h2 className="text-3xl md:text-4xl font-black text-gray-900 tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
               {d.journey.title}
             </h2>
           </div>
 
-          <div className="relative">
-            {/* Vertical line */}
-            <div className="absolute left-6 top-0 bottom-0 w-px bg-cyan-100 md:left-1/2" />
-
-            <div className="space-y-10">
-              {d.journey.milestones.map((m: Milestone, idx: number) => (
-                <div
-                  key={m.year}
-                  className={`relative flex gap-8 items-start ${
-                    idx % 2 === 0
-                      ? "md:flex-row text-left"
-                      : "md:flex-row-reverse text-left md:text-right"
-                  }`}
-                >
-                  {/* Year bubble */}
-                  <div className="relative z-10 flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-cyan-800 text-white font-black text-sm shadow-lg shadow-cyan-800/20 ml-0.5 md:ml-0 md:absolute md:left-1/2 md:-translate-x-1/2 md:top-0">
-                    {m.year.slice(2)}
-                  </div>
-
-                  {/* Content card */}
-                  <div
-                    className={`flex-1 ml-6 md:ml-0 ${
-                      idx % 2 === 0 ? "md:pr-16 md:text-right" : "md:pl-16"
-                    }`}
-                  >
-                    <div className="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm inline-block w-full md:max-w-sm">
-                      <div className="flex items-center gap-2 mb-2">
-                        <span className="text-xs font-bold text-cyan-600 bg-cyan-50 px-2.5 py-1 rounded-lg">
-                          {m.year}
-                        </span>
-                        <h3 className="font-black text-gray-900">{m.title}</h3>
-                      </div>
-                      <p className="text-gray-500 font-light text-sm leading-relaxed">{m.desc}</p>
-                    </div>
-                  </div>
+          <div className="relative border-l-2 border-slate-200 pl-6 sm:pl-8 space-y-6">
+            {d.journey.milestones.map((m: Milestone) => (
+              <div key={m.year} className="relative bg-white border border-slate-200 rounded-lg p-5">
+                <div className="absolute -left-[33px] sm:-left-[41px] top-6 w-3.5 h-3.5 rounded-full bg-cyan-700 border-2 border-white" />
+                <div className="flex flex-wrap items-center gap-3 mb-1.5">
+                  <span className="text-xs font-bold text-cyan-800 bg-cyan-50 border border-cyan-200 px-2.5 py-0.5 rounded">
+                    {m.year}
+                  </span>
+                  <h3 className="font-bold text-slate-900 text-base">{m.title}</h3>
                 </div>
-              ))}
-            </div>
+                <p className="text-slate-600 text-sm leading-relaxed">{m.desc}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
       {/* ── Đối tác chiến lược ───────────────────────────────────────── */}
-      <section className="bg-white section-padding px-6 overflow-hidden">
+      <section className="bg-white py-16 px-6">
         <div className="max-w-5xl mx-auto">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
-            <div className="space-y-4">
-              <span className="inline-block text-[11px] font-bold uppercase tracking-[0.3em] text-cyan-600 bg-cyan-50 px-4 py-2 rounded-full">
-                {d.partners.badge}
-              </span>
-              <h2 className="text-3xl md:text-4xl font-black text-gray-900 tracking-tight">
-                {d.partners.title}
-              </h2>
-              <p className="text-gray-500 font-light text-lg max-w-2xl">
-                {d.partners.description}
-              </p>
-            </div>
+          <div className="mb-12 space-y-2 max-w-2xl">
+            <span className="text-xs font-semibold uppercase tracking-wider text-cyan-700 block">
+              {d.partners.badge}
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
+              {d.partners.title}
+            </h2>
+            <p className="text-slate-600 text-base">
+              {d.partners.description}
+            </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -274,46 +237,46 @@ export default function AboutPageClient({ lang, dict }: AboutPageClientProps) {
               return (
                 <div
                   key={p.id}
-                  className="bg-white rounded-lg overflow-hidden border border-slate-200 hover:border-slate-400 transition-colors duration-200 group flex flex-col"
+                  className="bg-white rounded-lg overflow-hidden border border-slate-200 hover:border-slate-300 transition-colors flex flex-col"
                 >
-                  <div className={`h-1.5 w-full ${p.accentBar}`} />
-                  <div className="p-8 flex flex-col flex-1 gap-5">
+                  <div className={`h-1 w-full ${p.accentBar}`} />
+                  <div className="p-6 flex flex-col flex-1 gap-4">
                     <div className="flex items-start justify-between gap-4">
-                      <div className="flex items-center gap-4">
+                      <div className="flex items-center gap-3.5">
                         <div
-                          className={`w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 ${p.iconBg}`}
+                          className={`w-11 h-11 rounded-md flex items-center justify-center shrink-0 ${p.iconBg}`}
                         >
-                          <Icon className={`w-7 h-7 ${p.iconColor}`} />
+                          <Icon className={`w-5 h-5 ${p.iconColor}`} />
                         </div>
                         <div>
-                          <h3 className="text-2xl font-black text-gray-900 leading-tight">
+                          <h3 className="text-lg font-bold text-slate-900 leading-tight">
                             {p.name}
                           </h3>
-                          <p className="text-xs text-gray-600 font-light">{p.fullName}</p>
+                          <p className="text-xs text-slate-500 mt-0.5">{p.fullName}</p>
                         </div>
                       </div>
                       <span
-                        className={`text-[10px] font-bold uppercase tracking-widest px-3 py-1.5 rounded-lg shrink-0 ${p.badgeBg}`}
+                        className={`text-[11px] font-semibold px-2.5 py-1 rounded shrink-0 ${p.badgeBg}`}
                       >
                         {p.tier}
                       </span>
                     </div>
-                    <p className="text-gray-600 text-sm leading-relaxed font-light flex-1">
+                    <p className="text-slate-600 text-sm leading-relaxed flex-1">
                       {p.description}
                     </p>
-                    <div className="pt-5 border-t border-gray-50 flex items-center justify-between">
+                    <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
                       <Link
                         href={`/${lang}/products`}
-                        className={`group inline-flex items-center gap-2 text-sm font-bold transition-all px-3 py-2 rounded-xl ${p.btnColor}`}
+                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-cyan-700 hover:text-cyan-800 transition-colors"
                       >
                         {d.partners.viewProducts}
-                        <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                        <ArrowRight className="w-4 h-4" />
                       </Link>
                       <a
                         href={p.website}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center gap-1.5 text-xs text-gray-600 hover:text-gray-700 transition-colors"
+                        className="flex items-center gap-1.5 text-xs text-slate-500 hover:text-slate-800 transition-colors"
                       >
                         Website <ExternalLink className="w-3 h-3" />
                       </a>
@@ -327,13 +290,13 @@ export default function AboutPageClient({ lang, dict }: AboutPageClientProps) {
       </section>
 
       {/* ── CTA Liên hệ ─────────────────────────────────────────────── */}
-      <section className="bg-white py-20 px-6 border-t border-slate-200">
-        <div className="max-w-4xl mx-auto w-full bg-slate-900 rounded-lg p-10 sm:p-14 flex flex-col md:flex-row md:items-center justify-between gap-8">
-          <div className="space-y-3">
-            <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight leading-tight">
+      <section className="bg-slate-50 py-16 px-6 border-t border-slate-200">
+        <div className="max-w-5xl mx-auto w-full bg-slate-900 rounded-lg p-8 sm:p-12 flex flex-col md:flex-row md:items-center justify-between gap-8">
+          <div className="space-y-2">
+            <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight leading-tight">
               {d.cta.title}
             </h2>
-            <p className="text-slate-400 font-normal text-base max-w-md">
+            <p className="text-slate-300 text-sm sm:text-base max-w-md">
               {d.cta.description}
             </p>
           </div>
@@ -342,7 +305,7 @@ export default function AboutPageClient({ lang, dict }: AboutPageClientProps) {
             <a
               href="tel:0983027776"
               id="about-contact-call"
-              className="inline-flex items-center justify-center gap-2 bg-cyan-700 hover:bg-cyan-800 text-white px-7 py-3 rounded-sm font-semibold text-sm tracking-wide transition-colors duration-200"
+              className="inline-flex items-center justify-center gap-2 bg-cyan-700 hover:bg-cyan-800 text-white px-6 py-3 rounded-md font-semibold text-sm transition-colors"
             >
               <Phone className="w-4 h-4" />
               0983 027 776
@@ -350,7 +313,7 @@ export default function AboutPageClient({ lang, dict }: AboutPageClientProps) {
             <a
               href="mailto:andrew@fct.vn"
               id="about-contact-email"
-              className="inline-flex items-center justify-center gap-2 border border-slate-700 hover:border-slate-500 text-slate-300 hover:text-white px-7 py-3 rounded-sm font-semibold text-sm tracking-wide transition-colors duration-200"
+              className="inline-flex items-center justify-center gap-2 border border-slate-700 hover:border-slate-500 text-slate-200 hover:text-white px-6 py-3 rounded-md font-semibold text-sm transition-colors"
             >
               <Mail className="w-4 h-4" />
               andrew@fct.vn

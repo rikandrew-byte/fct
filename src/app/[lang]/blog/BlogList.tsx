@@ -51,7 +51,7 @@ export default function BlogList({ lang, dict }: BlogListProps) {
 
   return (
     <div className="space-y-10">
-      <div className="flex flex-col md:flex-row gap-4 justify-between items-center bg-white p-4 rounded-lg border border-slate-200 shadow-sm sticky top-24 z-20">
+      <div className="flex flex-col md:flex-row gap-4 justify-between items-center bg-white p-4 rounded-lg border border-slate-200 sticky top-20 z-20">
         <div className="relative w-full md:max-w-md">
           <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
           <input 

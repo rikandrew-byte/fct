@@ -1,22 +1,19 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { 
-  Shield, 
-  Zap, 
-  TrendingUp, 
-  Users, 
-  Globe, 
-  Lock, 
-  Cpu, 
-  Database, 
-  Building2, 
-  Factory, 
-  CreditCard, 
-  Cloud 
+import {
+  Shield,
+  Zap,
+  TrendingUp,
+  Globe,
+  Lock,
+  Cpu,
+  Database,
+  Building2,
+  Factory,
+  CreditCard,
+  Cloud,
 } from "lucide-react";
 import { useState } from "react";
-import TechGridBackground from "@/components/TechGridBackground";
 import ContactModal from "@/components/ContactModal";
 
 interface Project {
@@ -50,7 +47,7 @@ const iconMap: Record<string, any> = {
   "Technology": Cpu,
   "Cloud": Cloud,
   "Bảo mật": Lock,
-  "Security": Lock
+  "Security": Lock,
 };
 
 export default function ProjectsPageClient({ lang, dict, projectsData }: ProjectsPageClientProps) {
@@ -66,46 +63,31 @@ export default function ProjectsPageClient({ lang, dict, projectsData }: Project
   return (
     <main className="bg-white min-h-screen">
       {/* Header Area */}
-      <div className="relative bg-slate-50 pt-32 pb-20 px-6 overflow-hidden border-b border-slate-200">
-        <TechGridBackground />
-
-        <div className="max-w-6xl mx-auto relative z-10">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-8">
-            <div className="space-y-5 max-w-3xl">
-              <span className="inline-flex items-center gap-2 border border-cyan-700 bg-cyan-700 text-white text-[10px] font-bold tracking-[0.25em] uppercase px-5 py-1.5 rounded-sm">
-                <span className="w-1.5 h-1.5 rounded-full bg-cyan-300 inline-block" />
-                {d.badge}
-              </span>
-              <h1 className="text-4xl md:text-5xl font-black text-slate-900 tracking-tight leading-tight">
-                {d.titlePart1} <br />
-                <span className="text-cyan-700">{d.titlePart2}</span>
-              </h1>
-              <p className="text-slate-600 text-base md:text-lg font-normal leading-relaxed max-w-xl">
-                {d.description}
-              </p>
-            </div>
+      <div className="bg-slate-50 py-14 sm:py-16 px-6 border-b border-slate-200">
+        <div className="max-w-6xl mx-auto">
+          <div className="space-y-4 max-w-3xl">
+            <span className="inline-block text-xs font-semibold tracking-wider uppercase text-cyan-700">
+              {d.badge}
+            </span>
+            <h1 className="text-3xl sm:text-5xl font-bold text-slate-900 tracking-tight leading-tight">
+              {d.titlePart1} <span className="text-cyan-700">{d.titlePart2}</span>
+            </h1>
+            <p className="text-slate-600 text-base sm:text-lg leading-relaxed max-w-2xl">
+              {d.description}
+            </p>
           </div>
         </div>
       </div>
 
-      {/* Metrics Banner */}
-      <section className="relative z-20 -mt-8 px-6">
+      {/* Metrics Strip */}
+      <section className="px-6 pt-10">
         <div className="max-w-6xl mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {stats.map((stat, i) => (
-              <div
-                key={stat.label}
-                className="bg-white border border-slate-200 rounded-lg p-6 text-center shadow-sm"
-              >
-                <p className="text-3xl md:text-4xl font-black text-slate-900 mb-1">
-                  {stat.value}
-                </p>
-                <p className="text-[10px] md:text-xs font-bold uppercase tracking-[0.2em] text-cyan-700 mb-0.5">
-                  {stat.label}
-                </p>
-                <p className="text-[9px] font-semibold text-slate-400 uppercase tracking-widest">
-                  {stat.sub}
-                </p>
+          <div className="grid grid-cols-1 md:grid-cols-3 border border-slate-200 rounded-lg divide-y md:divide-y-0 md:divide-x divide-slate-200 bg-slate-50/50">
+            {stats.map((stat) => (
+              <div key={stat.label} className="p-6 text-center">
+                <p className="text-3xl font-bold text-slate-900 mb-1 tabular-nums">{stat.value}</p>
+                <p className="text-xs font-semibold uppercase tracking-wider text-cyan-700">{stat.label}</p>
+                <p className="text-[11px] font-medium text-slate-400 mt-0.5">{stat.sub}</p>
               </div>
             ))}
           </div>
@@ -113,64 +95,72 @@ export default function ProjectsPageClient({ lang, dict, projectsData }: Project
       </section>
 
       {/* Case Studies Grid */}
-      <section className="max-w-7xl mx-auto py-14 px-6 bg-white">
+      <section className="max-w-6xl mx-auto py-12 px-6 bg-white">
         <div className="grid grid-cols-1 gap-8">
-          {(Array.isArray(projectsData) ? projectsData : []).map((project, index) => {
+          {(Array.isArray(projectsData) ? projectsData : []).map((project) => {
             const Icon = iconMap[project.industry] || Shield;
-            
+
             return (
-              <article key={project.id} className="bg-white border border-slate-200 rounded-lg p-8 md:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start shadow-sm hover:border-slate-400 transition-colors">
-                
-                {/* Left Column: Industry & Title */}
-                <div className="lg:col-span-12 space-y-4 border-b border-slate-100 pb-6">
+              <article
+                key={project.id}
+                className="bg-white border border-slate-200 rounded-lg p-6 sm:p-8 space-y-6 hover:border-slate-300 transition-colors"
+              >
+                {/* Header */}
+                <div className="space-y-3 border-b border-slate-100 pb-5">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-sm bg-cyan-50 border border-cyan-200 flex items-center justify-center text-cyan-700">
-                      <Icon className="w-5 h-5" />
+                    <div className="w-9 h-9 rounded-md bg-cyan-50 border border-cyan-200 flex items-center justify-center text-cyan-700">
+                      <Icon className="w-4 h-4" />
                     </div>
                     <div>
-                      <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-cyan-700">{d.list.field}</p>
-                      <p className="text-sm font-semibold text-slate-700">{project.industry}</p>
+                      <p className="text-[11px] font-semibold uppercase tracking-wider text-cyan-700">
+                        {d.list.field}
+                      </p>
+                      <p className="text-sm font-semibold text-slate-800">{project.industry}</p>
                     </div>
                   </div>
-                  
-                  <h2 className="text-2xl md:text-3xl font-black tracking-tight leading-tight text-slate-900">
+
+                  <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">
                     {project.title}
                   </h2>
-                  
-                  <div className="flex flex-wrap gap-2 pt-2">
+
+                  <div className="flex flex-wrap gap-2 pt-1">
                     {project.tech.map((t) => (
-                      <span key={t} className="px-2.5 py-1 rounded-sm bg-slate-100 border border-slate-200 text-[10px] font-semibold text-slate-600">
+                      <span
+                        key={t}
+                        className="px-2.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-xs font-medium text-slate-600"
+                      >
                         {t}
                       </span>
                     ))}
                   </div>
                 </div>
 
-                {/* Right Column: Content Sections */}
-                <div className="lg:col-span-12 space-y-6">
-                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                      <div className="bg-slate-50 border border-slate-200 p-6 rounded-lg space-y-2">
-                        <div className="flex items-center gap-2 text-slate-800 font-bold text-xs uppercase tracking-wider">
-                           <Zap className="w-4 h-4 text-amber-600" /> {d.list.challenge}
-                        </div>
-                        <p className="text-slate-600 text-sm leading-relaxed">{project.challenge}</p>
-                      </div>
-                      
-                      <div className="bg-white border border-cyan-200 p-6 rounded-lg space-y-2">
-                        <div className="flex items-center gap-2 text-cyan-700 font-bold text-xs uppercase tracking-wider">
-                           <Shield className="w-4 h-4" /> {d.list.solution}
-                        </div>
-                        <p className="text-slate-700 text-sm leading-relaxed">{project.solution}</p>
-                      </div>
-                   </div>
-                   
-                   <div className="p-6 rounded-lg bg-emerald-50/60 border border-emerald-200 flex items-center gap-4">
-                      <TrendingUp className="w-8 h-8 text-emerald-700 shrink-0" />
-                      <div>
-                        <p className="text-[10px] font-bold uppercase tracking-widest text-emerald-800 mb-0.5">{d.list.result}</p>
-                        <p className="text-base font-semibold text-slate-900 tracking-tight">{project.result}</p>
-                      </div>
-                   </div>
+                {/* Challenge & Solution */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                  <div className="bg-slate-50 border border-slate-200 p-5 rounded-md space-y-2">
+                    <div className="flex items-center gap-2 text-slate-800 font-semibold text-xs uppercase tracking-wider">
+                      <Zap className="w-4 h-4 text-amber-600" /> {d.list.challenge}
+                    </div>
+                    <p className="text-slate-600 text-sm leading-relaxed">{project.challenge}</p>
+                  </div>
+
+                  <div className="bg-white border border-cyan-200 p-5 rounded-md space-y-2">
+                    <div className="flex items-center gap-2 text-cyan-700 font-semibold text-xs uppercase tracking-wider">
+                      <Shield className="w-4 h-4" /> {d.list.solution}
+                    </div>
+                    <p className="text-slate-700 text-sm leading-relaxed">{project.solution}</p>
+                  </div>
+                </div>
+
+                {/* Result */}
+                <div className="p-5 rounded-md bg-emerald-50/50 border border-emerald-200 flex items-center gap-4">
+                  <TrendingUp className="w-6 h-6 text-emerald-700 shrink-0" />
+                  <div>
+                    <p className="text-[11px] font-semibold uppercase tracking-wider text-emerald-800 mb-0.5">
+                      {d.list.result}
+                    </p>
+                    <p className="text-sm sm:text-base font-semibold text-slate-900">{project.result}</p>
+                  </div>
                 </div>
               </article>
             );
@@ -179,22 +169,22 @@ export default function ProjectsPageClient({ lang, dict, projectsData }: Project
       </section>
 
       {/* Call to Action */}
-      <section className="py-14 px-6 bg-white border-t border-slate-200">
-        <div className="max-w-4xl mx-auto p-10 md:p-14 bg-slate-900 rounded-lg text-center space-y-6 border border-slate-800 shadow-sm">
-          <h2 className="text-2xl md:text-3xl font-black tracking-tight text-white uppercase">{d.cta.title}</h2>
-          <p className="text-slate-400 text-base max-w-xl mx-auto font-normal">
+      <section className="py-14 px-6 bg-slate-50 border-t border-slate-200">
+        <div className="max-w-4xl mx-auto p-8 sm:p-12 bg-slate-900 rounded-lg text-center space-y-5 border border-slate-800">
+          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">{d.cta.title}</h2>
+          <p className="text-slate-300 text-sm sm:text-base max-w-xl mx-auto">
             {d.cta.description}
           </p>
           <div className="flex flex-wrap justify-center gap-3 pt-2">
             <button
               onClick={() => setIsModalOpen(true)}
-              className="bg-cyan-700 hover:bg-cyan-800 text-white px-8 py-3.5 rounded-sm font-semibold text-sm tracking-wide transition-colors"
+              className="bg-cyan-700 hover:bg-cyan-800 text-white px-6 py-3 rounded-md font-semibold text-sm transition-colors"
             >
               {d.cta.requestConsult}
             </button>
-            <a 
+            <a
               href={`/${lang}/contact`}
-              className="border border-slate-700 text-slate-300 hover:text-white px-8 py-3.5 rounded-sm font-semibold text-sm tracking-wide transition-colors"
+              className="border border-slate-700 hover:border-slate-500 text-slate-200 hover:text-white px-6 py-3 rounded-md font-semibold text-sm transition-colors"
             >
               {d.cta.downloadProfile}
             </a>

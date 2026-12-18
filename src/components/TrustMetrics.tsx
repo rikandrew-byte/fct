@@ -1,8 +1,5 @@
 ﻿"use client";
 
-import { Shield, TrendingUp, Zap, Lock } from "lucide-react";
-import { motion } from "framer-motion";
-
 interface Metric {
   value: string;
   label: string;
@@ -19,76 +16,34 @@ interface TrustMetricsProps {
   };
 }
 
-const METRIC_ICONS = [
-  <Shield key="shield" className="w-8 h-8" />,
-  <TrendingUp key="trending" className="w-8 h-8" />,
-  <Zap key="zap" className="w-8 h-8" />,
-  <Lock key="lock" className="w-8 h-8" />,
-];
-
-const METRIC_COLORS = [
-  "from-cyan-100 to-cyan-50 border-cyan-300 text-cyan-700",
-  "from-emerald-100 to-emerald-50 border-emerald-300 text-emerald-700",
-  "from-amber-100 to-amber-50 border-amber-300 text-amber-700",
-  "from-violet-100 to-violet-50 border-violet-300 text-violet-700",
-];
-
 export default function TrustMetrics({ dict }: TrustMetricsProps) {
   const { title, subtitle, metrics } = dict.trustMetrics;
 
   return (
-    <section className="bg-white py-12 sm:py-16 px-4 sm:px-6 border-y border-gray-200">
+    <section className="bg-white py-14 sm:py-16 px-6 border-b border-slate-200">
       <div className="max-w-6xl mx-auto">
-        {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-8 sm:mb-12 space-y-3"
-        >
-          <h2 className="text-3xl md:text-4xl font-black text-gray-900 tracking-tighter leading-tight">
+        <div className="max-w-2xl mb-10 space-y-2">
+          <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
             {title}
           </h2>
-          <p className="text-gray-700 text-sm md:text-base max-w-3xl mx-auto font-light leading-relaxed">
+          <p className="text-slate-600 text-sm md:text-base leading-relaxed">
             {subtitle}
           </p>
-        </motion.div>
+        </div>
 
-        {/* 4 Metrics Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-slate-200 rounded-lg divide-y sm:divide-y-0 sm:divide-x divide-slate-200 bg-slate-50/40">
           {metrics.map((metric, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              className={`group relative rounded-xl border bg-gradient-to-br p-6 flex flex-col gap-4 transition-all duration-300 hover:border-opacity-100 hover:shadow-2xl ${METRIC_COLORS[index]}`}
-            >
-              {/* Icon */}
-              <div className="text-current opacity-80 group-hover:opacity-100 transition-opacity">
-                {METRIC_ICONS[index]}
+            <div key={index} className="p-6 flex flex-col gap-2">
+              <div className="text-3xl font-bold text-slate-900 tracking-tight tabular-nums">
+                {metric.value}
               </div>
-
-              {/* Value + Label */}
-              <div className="space-y-1">
-                <div className="text-2xl md:text-3xl font-black text-gray-900 tracking-tight">
-                  {metric.value}
-                </div>
-                <div className="text-xs md:text-sm font-bold uppercase tracking-widest text-current opacity-90">
-                  {metric.label}
-                </div>
+              <div className="text-xs font-semibold uppercase tracking-wider text-cyan-700">
+                {metric.label}
               </div>
-
-              {/* Description */}
-              <p className="text-xs md:text-sm font-light text-gray-700 leading-relaxed mt-auto">
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mt-1">
                 {metric.description}
               </p>
-
-              {/* Hover accent line */}
-              <div className="absolute bottom-0 left-0 h-1 bg-gradient-to-r from-current to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-b-xl" />
-            </motion.div>
+            </div>
           ))}
         </div>
       </div>
